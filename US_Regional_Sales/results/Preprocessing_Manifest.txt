@@ -1,0 +1,18 @@
+Prediction setting: order_time
+ALL predictor transformations use training rows only.
+Top K labels are training-frequency-selected; rare/unseen categories -> OTHER.
+Categorical one-hot columns have no assumed ordinality.
+DiscountApplied numeric clipped and standardized on training
+UnitPrice numeric clipped and standardized on training
+UnitCost numeric clipped and standardized on training
+DaysProcuredToOrder numeric clipped and standardized on training
+ProductID: 20 frequent training levels + OTHER
+StoreID: 30 frequent training levels + OTHER
+SalesTeamID: 20 frequent training levels + OTHER
+SalesChannel: 4 frequent training levels + OTHER
+WarehouseCode: 6 frequent training levels + OTHER
+ProductID: 27 of 47 training categories represented by OTHER
+StoreID: 337 of 367 training categories represented by OTHER
+SalesTeamID: 8 of 28 training categories represented by OTHER
+SalesChannel: 0 of 4 training categories represented by OTHER
+WarehouseCode: 0 of 6 training categories represented by OTHER

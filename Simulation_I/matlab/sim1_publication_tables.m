@@ -1,0 +1,23 @@
+function sim1_publication_tables(outdir)
+% Clean result CSVs for typesetting; no massive two-panel model-design tables.
+A=readtable(fullfile(outdir,'SimulationI_Aggregate.csv'),'TextType','string');
+T=readtable(fullfile(outdir,'SimulationI_Detailed.csv'),'TextType','string');
+cols={'DGP','Alpha','Lambda','Model','R','MeanMAE_Y','MeanMAE_TrueMean', ...
+ 'MeanDSS','MeanNLS', ...
+ 'ReferenceCoverage90','MeanPearson','TrueDispersion','MeanNBkEstimate'};
+A=A(:,cols);
+A=sortrows(A,{'DGP','Alpha','Lambda','Model'});
+writetable(A,fullfile(outdir,'Results_AllModels_MAE_DSS_NLS.csv'));
+isCan=ismember(A.DGP,["PTS","POISSON","NB2"]);
+writetable(A(isCan,:),fullfile(outdir,'Results_Canonical.csv'));
+writetable(A(~isCan,:),fullfile(outdir,'Results_LogMean.csv'));
+% Count valid predictions separately from merely completed replications.
+[G,dgp,a,l,model]=findgroups(T.DGP,T.Alpha,T.Lambda,T.Model);
+V=table(dgp,a,l,model,splitapply(@numel,T.MAE_Y,G), ...
+ splitapply(@(x)sum(isfinite(x)),T.MAE_Y,G), ...
+ splitapply(@(x)sum(isfinite(x)),T.DSS,G), ...
+ splitapply(@(x)sum(isfinite(x)),T.NLS,G), ...
+ 'VariableNames',{'DGP','Alpha','Lambda','Model','SavedReplications', ...
+ 'ValidMAE','ValidDSS','ValidNLS'});
+writetable(V,fullfile(outdir,'Estimator_Validity.csv'));
+end

@@ -1,0 +1,16 @@
+DGP,LinkDesign,Alpha,Lambda,Completed,Expected,Complete
+NB2,Canonical,0.2,20,500,500,1
+NB2,Canonical,0.5,1,500,500,1
+NB2,Canonical,0.8,5,500,500,1
+NB2_PTSVAR_LOG,LogMean,0.2,20,500,500,1
+NB2_PTSVAR_LOG,LogMean,0.5,1,500,500,1
+NB2_PTSVAR_LOG,LogMean,0.8,5,500,500,1
+POISSON,Canonical,0.2,20,500,500,1
+POISSON,Canonical,0.5,1,500,500,1
+POISSON,Canonical,0.8,5,500,500,1
+PTS,Canonical,0.2,20,500,500,1
+PTS,Canonical,0.5,1,500,500,1
+PTS,Canonical,0.8,5,500,500,1
+PTS_LOG,LogMean,0.2,20,500,500,1
+PTS_LOG,LogMean,0.5,1,500,500,1
+PTS_LOG,LogMean,0.8,5,500,500,1

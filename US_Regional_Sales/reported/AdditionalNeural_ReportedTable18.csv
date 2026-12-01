@@ -1,0 +1,3 @@
+Model,MeanMAE,MeanDSS,MeanNegativeLogScore
+NB2Neural,2.0173,2.6762,2.2535
+PurePTSNeural,2.0172,2.6766,2.2548

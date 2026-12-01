@@ -1,0 +1,8 @@
+US Regional Sales calibration. Results directory: C:\Users\Farouk\Dropbox\RESEARCH\ARTICLES FAROUK\2. Soumission\POISSON TEMPERED STABLE\ASOC\US_Regional_Sales_Reviewer_Revised_MATLAB\results_sales_reviewer_order_time_final
+Setting: order_time. Number of splits: 20. Seven models paired by SourceRow.
+PTS hybrid zero probabilities are for the REFERENCE PTS conditional PMF, NOT the neural-adjusted variance.
+PTS hybrid variance calibration uses the neural-corrected variance recorded in PredictedVariance.
+Predicted-mean quintiles are defined separately for EACH model and split.
+Zero outcomes may be absent from this Sales data; then zero-frequency calibration is limited.
+Variance ratio compares squared prediction errors to fitted variances; includes mean prediction error.
+20 overlapping splits are not 20 independent datasets.

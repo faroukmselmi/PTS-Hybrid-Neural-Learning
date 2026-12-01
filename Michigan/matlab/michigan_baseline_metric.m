@@ -1,0 +1,16 @@
+function row=michigan_baseline_metric(split,model,yy,mu,ep)
+% Test-only metrics. DSS uses model-predicted Poisson variance V=mu.
+mu=max(mu(:),realmin);yy=yy(:);
+assert(all(isfinite(mu))&&all(mu>0),'Invalid predicted means');
+a=mean(abs(yy-mu));
+dss=mean(log(mu)+(yy-mu).^2./mu);
+ll=mean(mu-yy.*log(mu)+gammaln(yy+1));
+pdisp=mean((yy-mu).^2./mu);
+zero=mean(exp(-mu));obszero=mean(yy==0);
+row=table(split,string(model),a,dss,dss,pdisp,ll,ep, ...
+ max(mu),prctile(mu,99),mean(mu),obszero,zero, ...
+ 'VariableNames',{'Split','Model','MAE','DSS_PTS', ...
+ 'DSS_Corrected','PearsonDispersion','NegativeLogScore', ...
+ 'MeanEpoch','MaxPredictedMean','P99PredictedMean', ...
+ 'MeanPredictedCount','ObservedZeroFraction','PredictedZeroFraction'});
+end

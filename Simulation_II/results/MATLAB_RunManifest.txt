@@ -1,0 +1,14 @@
+MATLAB version: 24.2.0.2712019 (R2024b)
+Architecture: PCWIN64
+Mode: final
+R per scenario x shape x DGP: 500
+Seed base: 260811
+Validation metric for mean-network selection: MAE_Y
+Primary test metric: MAE_Y; other: DSS/NLS
+Training sample: 1000, Validation: 250, Test: 500
+Epoch cap: 90, hidden width: 16, batch: 128
+Shape pairs: 
+alpha=0.2 lambda=20
+alpha=0.5 lambda=1
+alpha=0.8 lambda=5
+Total elapsed seconds (this invocation): 28546.504
