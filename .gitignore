@@ -1,0 +1,12 @@
+# Local editor and OS artifacts
+*.asv
+*.m~
+.DS_Store
+Thumbs.db
+*.tmp
+# New experiment outputs (not archived results)
+**/generated/
+**/generated_results/
+**/reconstructed_runs/
+**/results_sales_reviewer_*/
+**/results_sales_two_neural_*/
