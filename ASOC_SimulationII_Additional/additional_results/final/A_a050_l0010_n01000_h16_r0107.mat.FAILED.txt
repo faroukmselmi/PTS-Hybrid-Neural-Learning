@@ -1,0 +1,12 @@
+Error using assert
+Oracle optimization failed or inadmissible.
+
+Error in additional_oracle_fit (line 15)
+assert(flag>0 && all(isfinite(b)) && max(C*b)<log1p(1/l),'Oracle optimization failed or inadmissible.');
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in additional_one (line 36)
+  b=additional_oracle_fit(T,a,l,expanded);X=E.X;nm='PTSGLM_ExactSupport';
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run_additional (line 29)
+   S=additional_one(o,s,a,l,r,oracle,boost);tmp=[fn '.tmp'];save(tmp,'S','-mat');movefile(tmp,fn,'f');if isfile([fn '.FAILED.txt']),delete([fn '.FAILED.txt']);end
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
